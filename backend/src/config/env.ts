@@ -18,6 +18,11 @@ const envSchema = z.object({
 
   BETTER_AUTH_URL: z.url(),
   BETTER_AUTH_SECRET: z.string().min(32),
+
+  R2_ENDPOINT: z.url(),
+  R2_ACCESS_KEY_ID: z.string().trim().min(1),
+  R2_SECRET_ACCESS_KEY: z.string().trim().min(1),
+  R2_BUCKET_NAME: z.string().trim().min(1),
 });
 
 const parsedEnv = envSchema.safeParse(process.env);
